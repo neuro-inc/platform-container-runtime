@@ -185,6 +185,11 @@ jobs:
           poetry-
     - name: Build Docker image
       run: make docker_build
+    - name: Report image vulnerabilities
+      uses: neuro-inc/reuse/.github/actions/trivy-image-scan@master
+      with:
+        image: platformcontainerruntime:latest
+        artifact-name: trivy-platform-container-runtime
     - name: Upload image artifact
       uses: neuro-inc/upload-image-action@v24.4.0
       with:
