@@ -1,0 +1,10 @@
+{
+  "source_revision": "af907cb18957444fd51f272bd64071a5c5425700",
+  "chart_version": "27.1.0-dev.53154932325",
+  "charts": [
+    {
+      "name": "platform-container-runtime",
+      "sha256": "0665ae7e3789feb19cb3d3b4f665bf7c01de1b4b8dec321163eeae76e42aa6b5"
+    }
+  ]
+}
