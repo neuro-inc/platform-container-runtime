@@ -13,22 +13,10 @@ jobs:
       with:
         ref: ${{ github.event.pull_request.head.sha }}
         fetch-depth: 0
-    - name: Install Python
-      uses: actions/setup-python@v7
+    - name: Set up Python and Poetry
+      uses: neuro-inc/reuse/.github/actions/setup-python-poetry@v26.12.2
       with:
-        python-version-file: .python-version
-    - name: Install pipx
-      run: python3 -m pip install --user pipx && python3 -m pipx ensurepath
-    - name: Install Poetry with pipx
-      run: |
-        pipx install "poetry==$(awk '/python-poetry\/poetry/{f=1} f && /rev:/{gsub(/[^0-9.]/,"",$2); print $2; exit}' .pre-commit-config.yaml)"
-    - name: Setup Python dependencies cache
-      uses: actions/cache@v6
-      with:
-        path: ~/.cache/pypoetry
-        key: poetry-${{ hashFiles('**/poetry.lock') }}
-        restore-keys: |
-          poetry-
+        poetry-version: '2.1.1'
     - name: Install dependencies
       run: make setup
     - name: Lint
@@ -45,22 +33,10 @@ jobs:
       with:
         ref: ${{ github.event.pull_request.head.sha }}
         fetch-depth: 0
-    - name: Install Python
-      uses: actions/setup-python@v7
+    - name: Set up Python and Poetry
+      uses: neuro-inc/reuse/.github/actions/setup-python-poetry@v26.12.2
       with:
-        python-version-file: .python-version
-    - name: Install pipx
-      run: python3 -m pip install --user pipx && python3 -m pipx ensurepath
-    - name: Install Poetry with pipx
-      run: |
-        pipx install "poetry==$(awk '/python-poetry\/poetry/{f=1} f && /rev:/{gsub(/[^0-9.]/,"",$2); print $2; exit}' .pre-commit-config.yaml)"
-    - name: Setup Python dependencies cache
-      uses: actions/cache@v6
-      with:
-        path: ~/.cache/pypoetry
-        key: poetry-${{ hashFiles('**/poetry.lock') }}
-        restore-keys: |
-          poetry-
+        poetry-version: '2.1.1'
     - name: Install dependencies
       run: make setup
     - name: Run unit tests
@@ -97,22 +73,10 @@ jobs:
         ref: ${{ github.event.pull_request.head.sha }}
         fetch-depth: 0
 
-    - name: Install Python
-      uses: actions/setup-python@v7
+    - name: Set up Python and Poetry
+      uses: neuro-inc/reuse/.github/actions/setup-python-poetry@v26.12.2
       with:
-        python-version-file: .python-version
-    - name: Install pipx
-      run: python3 -m pip install --user pipx && python3 -m pipx ensurepath
-    - name: Install Poetry with pipx
-      run: |
-        pipx install "poetry==$(awk '/python-poetry\/poetry/{f=1} f && /rev:/{gsub(/[^0-9.]/,"",$2); print $2; exit}' .pre-commit-config.yaml)"
-    - name: Setup Python dependencies cache
-      uses: actions/cache@v6
-      with:
-        path: ~/.cache/pypoetry
-        key: poetry-${{ hashFiles('**/poetry.lock') }}
-        restore-keys: |
-          poetry-
+        poetry-version: '2.1.1'
     - name: Install dependencies
       run: make setup
 
@@ -167,22 +131,10 @@ jobs:
       with:
         ref: ${{ github.event.pull_request.head.sha }}
         fetch-depth: 0
-    - name: Install Python
-      uses: actions/setup-python@v7
+    - name: Set up Python and Poetry
+      uses: neuro-inc/reuse/.github/actions/setup-python-poetry@v26.12.2
       with:
-        python-version-file: .python-version
-    - name: Install pipx
-      run: python3 -m pip install --user pipx && python3 -m pipx ensurepath
-    - name: Install Poetry with pipx
-      run: |
-        pipx install "poetry==$(awk '/python-poetry\/poetry/{f=1} f && /rev:/{gsub(/[^0-9.]/,"",$2); print $2; exit}' .pre-commit-config.yaml)"
-    - name: Setup Python dependencies cache
-      uses: actions/cache@v6
-      with:
-        path: ~/.cache/pypoetry
-        key: poetry-${{ hashFiles('**/poetry.lock') }}
-        restore-keys: |
-          poetry-
+        poetry-version: '2.1.1'
     - name: Build Docker image
       run: make docker_build
     - name: Upload image artifact
